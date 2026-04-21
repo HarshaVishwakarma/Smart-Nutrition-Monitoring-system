@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Premium lifestyle palette: soft pink-cream base + burgundy primary + peach accent */
+    --background: 345 100% 98%;
+    --foreground: 222 20% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 20% 15%;
+
+    /* Burgundy */
+    --primary: 333 68% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Soft peach-cream surfaces */
+    --secondary: 18 55% 94%;
+    --secondary-foreground: 222 20% 15%;
+
+    --muted: 345 32% 94%;
+    --muted-foreground: 222 10% 45%;
+
+    /* Peach accent */
+    --accent: 18 86% 62%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 345 18% 90%;
+    --input: 345 18% 90%;
+    --ring: 333 68% 32%;
+
+    --radius: 1.25rem;
+
+    --gradient-hero: radial-gradient(1200px circle at 10% 10%, hsl(333 68% 32% / 0.16), transparent 50%),
+      radial-gradient(900px circle at 92% 18%, hsl(18 86% 62% / 0.20), transparent 55%),
+      linear-gradient(180deg, hsl(345 100% 98%), hsl(18 55% 96%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(345 60% 97%));
+    --shadow-soft: 0 2px 12px -4px hsl(222 20% 15% / 0.08);
+    --shadow-medium: 0 8px 30px -12px hsl(222 20% 15% / 0.15);
+    --shadow-glow: 0 0 20px -6px hsl(333 68% 32% / 0.18);
+  }
+
+  .dark {
+    --background: 285 24% 10%;
+    --foreground: 345 35% 96%;
+
+    --card: 285 22% 13%;
+    --card-foreground: 345 35% 96%;
+
+    --popover: 285 22% 13%;
+    --popover-foreground: 345 35% 96%;
+
+    --primary: 333 72% 54%;
+    --primary-foreground: 285 24% 10%;
+
+    --secondary: 285 18% 18%;
+    --secondary-foreground: 345 35% 96%;
+
+    --muted: 285 16% 18%;
+    --muted-foreground: 345 14% 74%;
+
+    --accent: 18 86% 62%;
+    --accent-foreground: 285 24% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 48 20% 95%;
+
+    --border: 285 14% 20%;
+    --input: 285 14% 20%;
+    --ring: 333 72% 54%;
+
+    --gradient-hero: radial-gradient(1100px circle at 15% 10%, hsl(333 72% 54% / 0.18), transparent 50%),
+      radial-gradient(900px circle at 85% 18%, hsl(18 86% 62% / 0.14), transparent 55%),
+      linear-gradient(135deg, hsl(285 24% 10%), hsl(285 22% 14%));
+    --gradient-card: linear-gradient(145deg, hsl(285 22% 13%), hsl(285 20% 15%));
+    --shadow-soft: 0 2px 12px -4px hsl(0 0% 0% / 0.30);
+    --shadow-medium: 0 8px 30px -12px hsl(0 0% 0% / 0.45);
+    --shadow-glow: 0 0 20px -6px hsl(333 72% 54% / 0.22);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Page-level staggered animation helper */
+  .stagger-children > * {
+    animation: fade-in 0.4s ease-out both;
+  }
+  .stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+  .stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+  .stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+  .stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+  .stagger-children > *:nth-child(6) { animation-delay: 300ms; }
+
+  @keyframes nutriplan-blob {
+    0% { transform: translate3d(0px, 0px, 0) scale(1); }
+    33% { transform: translate3d(18px, -26px, 0) scale(1.08); }
+    66% { transform: translate3d(-22px, 18px, 0) scale(0.98); }
+    100% { transform: translate3d(0px, 0px, 0) scale(1); }
+  }
+
+  @keyframes nutriplan-blob-slow {
+    0% { transform: translate3d(0px, 0px, 0) scale(1); }
+    50% { transform: translate3d(-28px, 22px, 0) scale(1.12); }
+    100% { transform: translate3d(0px, 0px, 0) scale(1); }
+  }
+
+  @keyframes fade-in {
+    0% { opacity: 0; transform: translateY(8px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Smooth hover for interactive cards */
+  .hover-lift {
+    @apply transition-all duration-200 ease-out;
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+  }
+  .hover-lift:active {
+    transform: translateY(0);
+  }
+
+  .pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
